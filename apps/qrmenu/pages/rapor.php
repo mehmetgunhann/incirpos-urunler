@@ -1,0 +1,20 @@
+<?php
+panel_header('Ziyaret raporu', 'qrmenu');
+$days = (int)get('gun', 30); if (!in_array($days, [7, 30, 90], true)) $days = 30;
+$daily = rows('SELECT visit_date d, COUNT(*) n FROM ' . tbl('qm_visits') . ' WHERE visit_date >= DATE_SUB(CURDATE(), INTERVAL ? DAY) GROUP BY visit_date ORDER BY visit_date', [$days]);
+$byLoc = rows('SELECT COALESCE(l.name, "Genel") n, COUNT(*) c FROM ' . tbl('qm_visits') . ' v LEFT JOIN ' . tbl('qm_locations') . ' l ON l.id = v.location_id WHERE v.visit_date >= DATE_SUB(CURDATE(), INTERVAL ? DAY) GROUP BY n ORDER BY c DESC', [$days]);
+$byDev = rows('SELECT device n, COUNT(*) c FROM ' . tbl('qm_visits') . ' WHERE visit_date >= DATE_SUB(CURDATE(), INTERVAL ? DAY) GROUP BY device', [$days]);
+$total = array_sum(array_column($daily, 'n'));
+echo '<div class="page-head"><h1>Ziyaret raporu</h1><div class="tabs" style="margin:0">';
+foreach ([7, 30, 90] as $d) echo '<a class="' . ($d === $days ? 'on' : '') . '" href="?gun=' . $d . '">Son ' . $d . ' gün</a>';
+echo '</div></div><div class="stats">' . stat_box('Toplam ziyaret', $total, 'son ' . $days . ' gün', 'qr') . stat_box('Günlük ortalama', $daily ? round($total / max(1, count($daily)), 1) : 0, '', 'chart') . '</div>';
+$max = max(array_merge([1], array_column($daily, 'n')));
+echo '<div class="grid2"><div class="card"><h2>Günlük</h2>';
+foreach ($daily as $r) echo '<div style="display:grid;grid-template-columns:90px 1fr 40px;gap:10px;align-items:center;margin:5px 0"><span>' . tr_date($r['d']) . '</span><div class="bar"><i style="width:' . round($r['n'] / $max * 100) . '%"></i></div><b class="r">' . (int)$r['n'] . '</b></div>';
+if (!$daily) echo '<p class="muted">Henüz ziyaret yok.</p>';
+echo '</div><div><div class="card"><h2>Şubeye göre</h2><table class="tbl compact">';
+foreach ($byLoc as $r) echo '<tr><td>' . e($r['n']) . '</td><td class="r"><b>' . (int)$r['c'] . '</b></td></tr>';
+echo '</table></div><div class="card"><h2>Cihaz</h2><table class="tbl compact">';
+foreach ($byDev as $r) echo '<tr><td>' . e($r['n']) . '</td><td class="r"><b>' . (int)$r['c'] . '</b></td></tr>';
+echo '</table></div></div></div>';
+panel_footer();
