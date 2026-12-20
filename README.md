@@ -1,5 +1,9 @@
 # İncirPos Ürünleri
 
+[![İndir — cPanel paketi (zip)](https://img.shields.io/badge/%E2%AC%87%20%C4%B0ND%C4%B0R-incirpos--urunler--v1.zip-9E1B32?style=for-the-badge)](https://github.com/mehmetgunhann/incirpos-urunler/releases/latest/download/incirpos-urunler-v1.zip)
+
+**👉 [Tek tıkla indir: incirpos-urunler-v1.zip](https://github.com/mehmetgunhann/incirpos-urunler/releases/latest/download/incirpos-urunler-v1.zip)** — cPanel'e yükleyip ayıklayın, alan adınızı açın, kurulum sihirbazı başlasın.
+
 İşletmeler için **12 web uygulamasını tek pakette** toplayan, ücretsiz ve açık kaynak PHP/MySQL sistemi.
 Kurulum sihirbazında hangi uygulamaları istediğinizi seçersiniz; **yalnızca seçtikleriniz kurulur**. Diğerlerini sonradan panelden tek tıkla ekleyebilirsiniz.
 
